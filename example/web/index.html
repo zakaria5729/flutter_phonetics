@@ -31,8 +31,27 @@
 
   <title>flutter_phonetics_example</title>
   <link rel="manifest" href="manifest.json">
+  <script src="https://events.vercount.one/js" defer></script>
+  <script>
+    window.getVercountCounts = function () {
+      const readCount = (id) => {
+        const value = document.getElementById(id)?.textContent?.trim() ?? '';
+        return /^\d+$/.test(value) ? value : null;
+      };
+      const pv = readCount('busuanzi_value_site_pv');
+      if (pv === null) return null;
+      return JSON.stringify({
+        pv,
+        uv: readCount('busuanzi_value_site_uv'),
+      });
+    };
+  </script>
 </head>
 <body>
+  <div hidden aria-hidden="true">
+    <span id="busuanzi_value_site_pv"></span>
+    <span id="busuanzi_value_site_uv"></span>
+  </div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

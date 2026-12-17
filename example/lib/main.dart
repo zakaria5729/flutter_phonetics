@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_phonetics/flutter_phonetics.dart';
 
 import 'cross_language_section.dart';
+import 'visitor_counter.dart';
 
 void main() => runApp(const PhoneticsDemoApp());
 
@@ -210,6 +211,10 @@ class _PhoneticsPageState extends State<PhoneticsPage> {
             ),
             const SizedBox(height: 16),
             const CrossLanguageSection(),
+            const Padding(
+              padding: EdgeInsets.only(top: 24, bottom: 12),
+              child: Center(child: VisitorCounter()),
+            ),
           ],
         ),
       ),
