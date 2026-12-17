@@ -142,8 +142,8 @@ class _PhoneticsPageState extends State<PhoneticsPage> {
       ),
       bottomNavigationBar: SafeArea(
         top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+        child: SizedBox(
+          height: 40,
           child: const Center(child: VisitorCounter()),
         ),
       ),
