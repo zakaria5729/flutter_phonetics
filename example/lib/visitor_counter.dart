@@ -74,7 +74,8 @@ class _VisitorCounterState extends State<VisitorCounter> {
     return Text(
       label,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
+        color: Colors.green.shade700,
+        fontWeight: FontWeight.bold,
       ),
       textAlign: TextAlign.center,
     );
