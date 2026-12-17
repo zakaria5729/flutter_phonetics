@@ -34,21 +34,32 @@
   <script src="https://events.vercount.one/js" defer></script>
   <script>
     window.getVercountCounts = function () {
-      const readCount = (id) => {
-        const value = document.getElementById(id)?.textContent?.trim() ?? '';
-        return /^\d+$/.test(value) ? value : null;
+      const readCount = (ids) => {
+        for (const id of ids) {
+          const value = document.getElementById(id)?.textContent?.trim() ?? '';
+          if (/^\d+$/.test(value)) return value;
+        }
+        return null;
       };
-      const pv = readCount('busuanzi_value_site_pv');
+      const pv = readCount([
+        'vercount_value_site_pv',
+        'busuanzi_value_site_pv',
+      ]);
       if (pv === null) return null;
       return JSON.stringify({
         pv,
-        uv: readCount('busuanzi_value_site_uv'),
+        uv: readCount([
+          'vercount_value_site_uv',
+          'busuanzi_value_site_uv',
+        ]),
       });
     };
   </script>
 </head>
 <body>
   <div hidden aria-hidden="true">
+    <span id="vercount_value_site_pv"></span>
+    <span id="vercount_value_site_uv"></span>
     <span id="busuanzi_value_site_pv"></span>
     <span id="busuanzi_value_site_uv"></span>
   </div>

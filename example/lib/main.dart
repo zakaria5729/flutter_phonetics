@@ -140,6 +140,13 @@ class _PhoneticsPageState extends State<PhoneticsPage> {
           ),
         ],
       ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: const Center(child: VisitorCounter()),
+        ),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -211,10 +218,6 @@ class _PhoneticsPageState extends State<PhoneticsPage> {
             ),
             const SizedBox(height: 16),
             const CrossLanguageSection(),
-            const Padding(
-              padding: EdgeInsets.only(top: 24, bottom: 12),
-              child: Center(child: VisitorCounter()),
-            ),
           ],
         ),
       ),
